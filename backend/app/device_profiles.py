@@ -156,6 +156,8 @@ async def _check_profile_quota(ctx: AuthContext, request: Request) -> None:
 # =============================================================================
 
 
+# Also without the trailing slash: the gateway forwards the path without it.
+@router.get("", response_model=DeviceProfileListResponse, include_in_schema=False)
 @router.get("/", response_model=DeviceProfileListResponse)
 async def list_profiles(
     request: Request,
@@ -199,6 +201,7 @@ async def list_profiles(
     )
 
 
+@router.post("", response_model=DeviceProfileResponse, status_code=201, include_in_schema=False)
 @router.post("/", response_model=DeviceProfileResponse, status_code=201)
 async def create_profile(
     profile: DeviceProfileCreate,
